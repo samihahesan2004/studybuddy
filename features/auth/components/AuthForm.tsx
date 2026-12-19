@@ -192,6 +192,12 @@ export default function AuthForm() {
               {mode === 'login' ? 'Log in' : mode === 'signup' ? 'Create your account' : 'Reset your password'}
             </h2>
 
+            {mode === 'login' && searchParams.get('confirmed') && (
+              <p className="mt-3 text-sm text-[#3F6B4A]">
+                Email confirmed. Log in to get started.
+              </p>
+            )}
+
             {mode === 'reset' && resetSent ? (
               <div className="mt-6">
                 <p className="text-sm text-[#3F4A3D]">

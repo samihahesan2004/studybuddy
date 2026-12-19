@@ -76,7 +76,7 @@ export default async function OnboardingStepPage({
         <p className="font-[family-name:var(--font-display)] text-sm tracking-[0.2em] text-[#F4C744]">
           {copy.eyebrow}
         </p>
-        <h1 className="mt-6 max-w-3xl font-[family-name:var(--font-display)] text-5xl font-bold leading-[1.1] text-[#EDEAE0]">
+        <h1 className="mt-6 max-w-3xl font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.1] text-[#EDEAE0] sm:text-5xl">
           {copy.heading}
         </h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-[#8FA0B3]">
@@ -97,7 +97,7 @@ export default async function OnboardingStepPage({
             </span>
           </div>
 
-          <div className="rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] p-10 shadow-[0_1px_0_#E4DAC3]">
+          <div className="rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] p-6 shadow-[0_1px_0_#E4DAC3] sm:p-10">
             {stepNumber === 1 && (
               <EssentialsStep
                 initialCourses={profile?.courses ?? []}

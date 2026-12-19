@@ -181,7 +181,7 @@ export default function ChatWindow({
 
   return (
     <div className="flex h-full flex-col">
-      <div className="flex-1 space-y-3 overflow-y-auto p-5">
+      <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5">
         {messages.length === 0 && (
           <p className="text-sm text-[#8FA0B3]">No messages yet. Say hi.</p>
         )}
@@ -213,7 +213,7 @@ export default function ChatWindow({
                   <button
                     type="button"
                     onClick={() => handleDelete(m.id)}
-                    className="opacity-0 transition hover:text-[#C1432E] focus:opacity-100 group-hover:opacity-100"
+                    className="opacity-0 transition hover:text-[#C1432E] focus:opacity-100 group-hover:opacity-100 pointer-coarse:opacity-100"
                   >
                     Delete
                   </button>

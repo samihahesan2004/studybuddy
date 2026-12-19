@@ -14,13 +14,13 @@ export function AvatarMenu({ avatarUrl, name }: AvatarMenuProps) {
   const menuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    function handleClickOutside(e: MouseEvent) {
+    function handleClickOutside(e: PointerEvent) {
       if (menuRef.current && !menuRef.current.contains(e.target as Node)) {
         setOpen(false)
       }
     }
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => document.removeEventListener('mousedown', handleClickOutside)
+    document.addEventListener('pointerdown', handleClickOutside)
+    return () => document.removeEventListener('pointerdown', handleClickOutside)
   }, [])
 
   const initial = name?.charAt(0).toUpperCase() ?? '?'
@@ -40,7 +40,7 @@ export function AvatarMenu({ avatarUrl, name }: AvatarMenuProps) {
       </button>
 
       {open && (
-        <div className="absolute right-0 mt-2 w-44 rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] py-1 shadow-lg">
+        <div className="absolute right-0 z-50 mt-2 w-48 rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] py-1 shadow-lg">
           <Link
             href="/profile"
             onClick={() => setOpen(false)}
@@ -48,13 +48,30 @@ export function AvatarMenu({ avatarUrl, name }: AvatarMenuProps) {
           >
             Profile
           </Link>
-          <Link
-            href="/settings"
-            onClick={() => setOpen(false)}
-            className="block px-4 py-2 text-sm text-[#171F26] hover:bg-[#F4C744]/10"
-          >
-            Settings
-          </Link>
+          <div className="md:hidden">
+            <div className="my-1 h-px bg-[#E4DAC3]" />
+            <Link
+              href="/groups"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm text-[#171F26] hover:bg-[#F4C744]/10"
+            >
+              Browse groups
+            </Link>
+            <Link
+              href="/groups/mine"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm text-[#171F26] hover:bg-[#F4C744]/10"
+            >
+              My groups
+            </Link>
+            <Link
+              href="/groups/new"
+              onClick={() => setOpen(false)}
+              className="block px-4 py-2 text-sm font-medium text-[#171F26] hover:bg-[#F4C744]/10"
+            >
+              + Create group
+            </Link>
+          </div>
           <div className="my-1 h-px bg-[#E4DAC3]" />
           <form action={logOut}>
             <button

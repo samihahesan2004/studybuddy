@@ -146,7 +146,7 @@ async function handleSave() {
         <p className="font-[family-name:var(--font-display)] text-sm tracking-[0.2em] text-[#F4C744]">
           STUDYBUDDY · MEMBER PROFILE
         </p>
-        <h1 className="mt-6 max-w-2xl font-[family-name:var(--font-display)] text-5xl font-bold leading-[1.1] text-[#EDEAE0]">
+        <h1 className="mt-6 max-w-2xl font-[family-name:var(--font-display)] text-4xl font-bold leading-[1.1] text-[#EDEAE0] sm:text-5xl">
           {editing ? 'Edit your profile.' : `${profile.name.split(' ')[0]}'s profile.`}
         </h1>
 
@@ -160,7 +160,7 @@ async function handleSave() {
             </span>
           </div>
 
-          <div className="rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] p-10 shadow-[0_1px_0_#E4DAC3]">
+          <div className="rounded-sm border border-[#E4DAC3] bg-[#FBF8F0] p-6 shadow-[0_1px_0_#E4DAC3] sm:p-10">
             {!editing ? (
               <ViewMode profile={displayProfile} onEdit={() => setEditing(true)} />
             ) : (

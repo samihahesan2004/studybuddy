@@ -45,10 +45,16 @@ export default async function ChatPage({ params }: { params: Promise<{ id: strin
         <p className="font-[family-name:var(--font-display)] text-sm tracking-[0.2em] text-[#F4C744]">STUDYBUDDY</p>
         <h1 className="mt-3 font-[family-name:var(--font-display)] text-4xl font-bold text-[#EDEAE0]">Friends</h1>
         <div className="mt-8 grid rounded-sm border border-[#2A3440] bg-[#171F26] md:h-[600px] md:grid-cols-[280px_1fr]">
-          <div className="md:overflow-y-auto">
+          <div className="hidden md:block md:overflow-y-auto">
             <FriendsSidebar userId={user.id} activeId={id} />
           </div>
-          <div className="flex h-[520px] min-h-0 flex-col md:h-full">
+          <div className="flex h-[calc(100dvh-240px)] min-h-[420px] flex-col md:h-full">
+            <Link
+              href="/messages"
+              className="border-b border-[#2A3440] px-5 py-3 text-sm text-[#8FA0B3] hover:text-[#EDEAE0] md:hidden"
+            >
+              ← All friends
+            </Link>
             <div className="flex items-center justify-between gap-4 border-b border-[#2A3440] px-5 py-4">
               <Link
                 href={`/people/${otherId}`}

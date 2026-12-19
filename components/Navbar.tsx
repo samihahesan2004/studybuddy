@@ -29,7 +29,7 @@ export default async function Navbar() {
   }
 
   return (
-    <nav className="border-b border-[#2A3440] bg-[#171F26] px-6 py-3">
+    <nav className="border-b border-[#2A3440] bg-[#171F26] px-4 py-3 sm:px-6">
       <div className="mx-auto flex max-w-5xl items-center justify-between">
         <Link
           href="/"
@@ -39,27 +39,27 @@ export default async function Navbar() {
         </Link>
 
         {user ? (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-1 sm:gap-3">
             <Link
               href="/groups"
-              className="rounded-sm px-3 py-1.5 text-sm text-[#8FA0B3] hover:text-[#EDEAE0]"
+              className="hidden rounded-sm px-3 py-1.5 text-sm text-[#8FA0B3] hover:text-[#EDEAE0] md:block"
             >
               Browse groups
             </Link>
             <Link
               href="/groups/mine"
-              className="rounded-sm px-3 py-1.5 text-sm text-[#8FA0B3] hover:text-[#EDEAE0]"
+              className="hidden rounded-sm px-3 py-1.5 text-sm text-[#8FA0B3] hover:text-[#EDEAE0] md:block"
             >
               My groups
             </Link>
             <Link
               href="/groups/new"
-              className="rounded-sm bg-[#F4C744] px-3 py-1.5 text-sm font-medium text-[#171F26] hover:bg-[#F4C744]/90"
+              className="hidden rounded-sm bg-[#F4C744] px-3 py-1.5 text-sm font-medium text-[#171F26] hover:bg-[#F4C744]/90 md:block"
             >
               + Create group
             </Link>
 
-            <div className="mx-1 h-6 w-px bg-[#2A3440]" />
+            <div className="mx-1 hidden h-6 w-px bg-[#2A3440] md:block" />
 
             <Link
               href="/messages"

@@ -18,6 +18,7 @@ export async function signUp(formData: FormData) {
     password,
     options: {
       data: { name, first_name: firstName, last_name: lastName, dob },
+      emailRedirectTo: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/auth/callback`,
     },
   })
 
